@@ -82,7 +82,7 @@ dialog.fallback-open{display:block;position:fixed;inset:auto 3vw 3dvh 3vw;z-inde
 <div class="months" id="months"></div>
 <p class="voice" id="voice"></p>
 <div class="box" style="margin:12px 0"><b>2027年最初の1週間でやること</b><div id="firstweek"></div></div>
-<div class="box" style="margin:12px 0" id="tomorrow"><b>明日着る1点</b><div>遊びの結果を、明日のファッションのヒントへ。手持ち服から1点だけ選んでください。選んだ内容は保存・外部送信しません。</div><div id="tomorrow-opts"></div><p class="note" id="tomorrow-msg" role="status">選んだアイテムは、この画面だけに表示します。</p></div>
+<div class="box" style="margin:12px 0" id="tomorrow"><b>明日着る服のヒント</b><div>遊びの結果を、明日のファッションのヒントへ。手持ち服から1点だけ選んでください。選んだ内容は保存・外部送信しません。</div><div id="tomorrow-opts"></div><p class="note" id="tomorrow-msg" role="status">選んだアイテムは、この画面だけに表示します。</p></div>
 <p class="note">Bufflyは準備中です。買う日も、見送る日も、どちらもあなたの選択を大切にします。</p>
 <a href="https://watengu.github.io/shindan-fortune/?utm_source=watashi2027&utm_medium=referral&utm_campaign=buffly_entrance_2027" style="display:block;text-align:center;border:1px solid #cbb28a;color:#241d1a;border-radius:999px;padding:14px;text-decoration:none;margin-top:10px">エナエマ診断占いへ</a>
 <p class="note" style="font-size:11px;opacity:.75">※物語の言葉として楽しんでください。詳しくは下のメニューへ。</p>
@@ -256,7 +256,7 @@ revisitCheck();bump("view");
 <h2 style="font-size:16px">免責事項</h2>
 <p>占い・診断の結果は物語上の表現であり、現実の出来事や個人の性質を保証・断定するものではありません。健康・恋愛・仕事・財産など重要な判断は、結果だけに頼らず、必要に応じて専門家や信頼できる情報源にご相談ください。</p>
 <h2 style="font-size:16px">プライバシーポリシー／データ管理（草案）</h2>
-<p>1. 回答の扱い：名前、生年月日、実在の相手の名前は入力しません。質問への回答、選んだ関係性、明日着る1点の選択はサーバーへ保存・自動送信せず、共有文・保存画像にも回答や関係性そのものを含めません。ただし利用者の共有操作で結果が共有先へ渡り、結果から選択が推測される場合があります。</p>
+<p>1. 回答の扱い：名前、生年月日、実在の相手の名前は入力しません。質問への回答、選んだ関係性、明日着る服のヒントの選択はサーバーへ保存・自動送信せず、共有文・保存画像にも回答や関係性そのものを含めません。ただし利用者の共有操作で結果が共有先へ渡り、結果から選択が推測される場合があります。</p>
 <p>2. 端末内保存の範囲：再訪判定と利用状況の確認のため、ブラウザのlocalStorageに次のみを保存します。enaema2027_events（アプリ名、イベント名、JST日付、セッション乱数。直近500件まで）、enaema2027_last_date（最後に開いたJST日付）。セッション乱数はセッション識別子として働くため、「完全匿名」「個人情報を一切取得しない」とは断言しません。</p>
 <p>3. 保存期間：enaema2027_eventsは直近500件を超えた古い記録から自動で押し出されます。enaema2027_last_dateは最後に開いた日付で上書きされます。いずれも利用者が削除するまで端末内に残ります。</p>
 <p>4. 削除方法：ブラウザのサイトデータ／履歴の削除、またはlocalStorageの該当キー（enaema2027_events、enaema2027_last_date）の削除で消去できます。削除後は再訪判定が初回扱いになります。</p>
@@ -270,7 +270,7 @@ revisitCheck();bump("view");
 <p><strong>Q. これは現実の占い・診断ですか？</strong><br>A. いいえ。フィクションのゲーム内キャラクターを対象にした遊びで、結果は3つの質問への回答から物語上のタイプと装いを表示する娯楽表現です。現実の未来・恋愛・性格・相性・健康を断定しません。</p>
 <p><strong>Q. なぜ色が2種類出るのですか？</strong><br>A. LUCKY COLORはタイプのお守りカラー、Coordinationの色見本は明日の服の色です。明日の服を主役に、お守りカラーを小物で一点添える読み分けです。</p>
 <p><strong>Q. 料金やログインは必要ですか？</strong><br>A. 現行候補は完全無料・登録／ログイン不要です。有料機能を将来入れる場合は、価格や解約・返金等を事前に明記します。</p>
-<p><strong>Q. 回答や個人情報は保存されますか？</strong><br>A. 名前・生年月日・実在の相手の名前は入力しません。回答・関係性・明日着る1点はサーバーへ保存・自動送信しません。端末内保存の範囲と削除方法は上記プライバシーポリシーのとおりです。共有は利用者自身の操作でのみ行われます。</p>
+<p><strong>Q. 回答や個人情報は保存されますか？</strong><br>A. 名前・生年月日・実在の相手の名前は入力しません。回答・関係性・明日着る服のヒントはサーバーへ保存・自動送信しません。端末内保存の範囲と削除方法は上記プライバシーポリシーのとおりです。共有は利用者自身の操作でのみ行われます。</p>
 
 </details>
 </footer></body></html>
