@@ -236,7 +236,7 @@ $("share").onclick=async()=>{if(busy||!res)return;busy=true;$("share").disabled=
 $("download").onclick=()=>{if(busy||!res)return;busy=true;bump("download_click");
  try{draw().toBlob(blob=>{busy=false;if(!blob){$("msg").textContent="保存画像を作れませんでした。スクショでも残せます。";return}
   let u=URL.createObjectURL(blob);let a=document.createElement("a");a.download="2027-watashi.png";a.href=u;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
-  $("msg").textContent="画像をダウンロードしました。iPhoneではファイルアプリの「ダウンロード」に入ります。写真に入れたい場合は「共有」から「画像を保存」を選んでください。";},"image/png")}catch(e){busy=false;$("msg").textContent="保存できませんでした。スクショでも残せます。"}};
+  $("msg").textContent="ファイルアプリの最近使った項目（iCloud Drive）に2027-watashi.pngとして保存しました。写真に入れたい場合は「共有」から「画像を保存」を選んでください。";},"image/png")}catch(e){busy=false;$("msg").textContent="保存できませんでした。スクショでも残せます。"}};
 $("copy").onclick=async()=>{let t=copyText();try{await navigator.clipboard.writeText(t);$("copy").textContent="コピーしました"}catch(e){
   let ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
   let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();$("copy").textContent=ok?"コピーしました":"長押しでコピーしてください";if(!ok)$("msg").textContent=t}};
