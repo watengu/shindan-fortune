@@ -73,7 +73,7 @@ nav{height:calc(58px + env(safe-area-inset-bottom));width:100%;max-width:100vw}n
 <p class="note" style="font-size:11px;opacity:.75">焦らなくて大丈夫。今の気持ちに近いものを選んでください。回答は保存しません。</p>
 </section>
 
-<section id="result" class="page result"><canvas tabindex="-1" id="cv" width="1080" height="1800"></canvas><nav><button id="more">詳しく読む</button><button id="download">保存</button><button id="share">共有</button><button id="again">もう一度占う</button></nav><div id="msg" role="status"></div><dialog id="detail"><button id="back">×　カードに戻る</button>
+<section id="result" class="page result"><canvas tabindex="-1" id="cv" width="1080" height="1800"></canvas><nav><button id="more">詳しく読む</button><button id="download">画像を保存</button><button id="share">共有</button><button id="again">もう一度占う</button></nav><div id="msg" role="status"></div><dialog id="detail"><button id="back">×　カードに戻る</button>
 <div class="step">YOUR 2027</div>
 <div class="accent" aria-hidden="true"></div>
 <div class="type" id="type" tabindex="-1"></div>
@@ -95,7 +95,7 @@ nav{height:calc(58px + env(safe-area-inset-bottom));width:100%;max-width:100vw}n
 <p class="note">結果は、明日の朝に一言だけ見返すために保存できます。続きはここまでで大丈夫です。</p><button class="primary" id="morning">朝のページを開く　→</button><p class="note">選んだ服はこの画面を閉じると消えます。共有カードには入りません。</p><button class="ghost" id="copy">結果テキストをコピー</button>
 </dialog></section>
 
-<dialog id="letter"><img alt="封蝋の手紙"><p class="letter-main">物語のあなたから、<br>手紙が届いてるよ。</p><p class="letter-note">※フィクションの占いです</p><p style="font-size:12px;opacity:.75;margin:0 0 14px">タップで結果へ</p></dialog><dialog id="tea"><img alt="朝のティータイム"><h2>星を受け取ったあなたへ</h2><p><span id="teaNote"></span></p><button class="primary" id="closeTea">手紙に戻る</button></dialog></main>
+<dialog id="letter"><img alt="封蝋の手紙"><p class="letter-main">物語のあなたから、<br>手紙が届いてるよ。</p><p class="letter-note">※フィクションの占いです</p><button id="open-letter" style="display:block;width:calc(100% - 32px);margin:10px 16px 18px;padding:16px;font-size:18px;font-weight:700;color:#25101f;background:linear-gradient(130deg,#fff5ed,#efb1ca);border:0;border-radius:12px">手紙を開く</button></dialog><dialog id="tea"><img alt="朝のティータイム"><h2>星を受け取ったあなたへ</h2><p><span id="teaNote"></span></p><button class="primary" id="closeTea">手紙に戻る</button></dialog></main>
 <script>
 const QS=[
 {q:"物語のキャラが、2027年に誰との距離を変えたい？",o:["自分自身","恋人・好きな人","友達","推し"]},
@@ -214,16 +214,16 @@ function reveal(){
  finish();
  let done=false;let show=()=>{if(done)return;done=true;closeDlg($("letter"));$("cv").focus();if(!completeCounted){completeCounted=true;bump("complete")}};
  // Cue QA P2: reduced-motionでも手紙は静止表示する（アニメーションなし・タップ/Escでスキップ可・約2400msで結果へ。結果はfinish()で即時確定済み）
- let sheet=$("letter");openDlg(sheet);let timer=setTimeout(show,2400);
- sheet.onclick=()=>{clearTimeout(timer);show()};
- sheet.addEventListener("cancel",e=>{e.preventDefault();clearTimeout(timer);show()},{once:true});
+ let sheet=$("letter");openDlg(sheet);
+ $("open-letter").onclick=e=>{e.stopPropagation();show()};
+ sheet.addEventListener("cancel",e=>{e.preventDefault()},{once:false});
 }
 $("morning").onclick=()=>openDlg($("tea"));
 $("closeTea").onclick=()=>closeDlg($("tea"));
 $("more").onclick=()=>openDlg($("detail"));
 $("back").onclick=()=>closeDlg($("detail"));
 [$("detail"),$("tea")].forEach(d=>d.addEventListener("click",e=>{if(e.target===d)closeDlg(d)}));
-new MutationObserver(()=>{if($("msg").textContent)setTimeout(()=>{$("msg").textContent=""},5200)}).observe($("msg"),{childList:true});
+new MutationObserver(()=>{if($("msg").textContent)setTimeout(()=>{$("msg").textContent=""},9000)}).observe($("msg"),{childList:true});
 $("share").onclick=async()=>{if(busy||!res)return;busy=true;$("share").disabled=true;bump("share_click");
  try{let c=draw();let blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)throw new Error("blob");
   let file=new File([blob],"2027-watashi.png",{type:"image/png"});
@@ -236,7 +236,7 @@ $("share").onclick=async()=>{if(busy||!res)return;busy=true;$("share").disabled=
 $("download").onclick=()=>{if(busy||!res)return;busy=true;bump("download_click");
  try{draw().toBlob(blob=>{busy=false;if(!blob){$("msg").textContent="保存画像を作れませんでした。スクショでも残せます。";return}
   let u=URL.createObjectURL(blob);let a=document.createElement("a");a.download="2027-watashi.png";a.href=u;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
-  $("msg").textContent="保存操作を開始しました。iPhoneでは表示された画像を長押しして写真へ保存してください。";},"image/png")}catch(e){busy=false;$("msg").textContent="保存できませんでした。スクショでも残せます。"}};
+  $("msg").textContent="画像をダウンロードしました。iPhoneではファイルアプリの「ダウンロード」に入ります。写真に入れたい場合は「共有」から「画像を保存」を選んでください。";},"image/png")}catch(e){busy=false;$("msg").textContent="保存できませんでした。スクショでも残せます。"}};
 $("copy").onclick=async()=>{let t=copyText();try{await navigator.clipboard.writeText(t);$("copy").textContent="コピーしました"}catch(e){
   let ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
   let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();$("copy").textContent=ok?"コピーしました":"長押しでコピーしてください";if(!ok)$("msg").textContent=t}};
